@@ -1,41 +1,67 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client";
 
+import { useState } from "react";
+import Link from "next/link";
+import { MenuHamburger, X } from "apen-icons";
+import Logo from "@/components/global/Logo";
+import ThemeToggle from "@/components/global/ThemeToggle";
+import { nav, site } from "@/lib/site";
+import { button } from "@/lib/ui";
+
+const linkClass =
+  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-ring/25";
+
+/** Floating pill navbar, matching the Apen UI <Navbar variant="floating">. */
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="w-full  bg-background sticky top-0 z-50">
-      <div className="mx-auto max-w-full h-16 flex items-center justify-between px-6">
-        
-        {/* Logo and Brand Text */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          {/* Light Mode Logo */}
-          <Image
-            src="/logo/apen_tools_logo.svg"
-            alt="Apen Tools Icon"
-            width={35}
-            height={35}
-            priority
-            className="block object-contain"
-          />
-    
-          
-          {/* Brand Text */}
-          <span className="text-xl font-bold tracking-tight text-foreground font-heading">
-            Apen <span className="text-primary">Tools</span>
-          </span>
+    <header className="sticky top-0 z-40 w-full bg-background/80 px-4 pt-4 pb-2 backdrop-blur-xl md:px-6">
+      <nav className="relative flex h-14 w-full items-center justify-between gap-4 rounded-full bg-card/85 pr-2 pl-5 shadow-soft backdrop-blur-xl">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
+          <Logo />
         </Link>
 
-        {/* Action Items */}
-        <nav className="flex items-center gap-6">
-   
-          <Link
-            href="https://apenapps.com"
-            className="inline-flex h-9 items-center justify-center rounded-xl bg-secondary px-4 text-xs font-semibold font-body text-dark-neutral transition-opacity hover:opacity-90"
+        <div className="hidden items-center gap-1 md:flex">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className={linkClass}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <a href={site.links.apenApps} className={button({ size: "sm", className: "max-sm:hidden" })}>
+            Main website
+          </a>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label="Toggle menu"
+            onClick={() => setOpen(!open)}
+            className={button({ variant: "ghost", size: "icon", className: "md:hidden" })}
           >
-            Main Website
-          </Link>
-        </nav>
-      </div>
+            {open ? <X /> : <MenuHamburger />}
+          </button>
+        </div>
+
+        {open && (
+          <div
+            className="absolute inset-x-0 top-full mt-2 flex animate-fade-in flex-col gap-1 rounded-3xl bg-popover p-2 text-popover-foreground shadow-xl md:hidden"
+            onClick={() => setOpen(false)}
+          >
+            {nav.map((item) => (
+              <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className={linkClass}>
+                {item.label}
+              </a>
+            ))}
+            <a href={site.links.apenApps} className={button({ className: "mt-1 sm:hidden" })}>
+              Main website
+            </a>
+          </div>
+        )}
+      </nav>
     </header>
   );
 }
