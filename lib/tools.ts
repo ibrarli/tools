@@ -15,8 +15,8 @@ export const tools: Tool[] = [
     href: "https://resume.apenapps.com",
     status: "Active",
     category: "Documents",
-    logoLight: "/logo/resume_logo.svg",
-    logoDark: "/logo/resume_logo.svg",
+    logoLight: "/logo/apen-resume-light.svg",
+    logoDark: "/logo/apen-resume-dark.svg",
   },
   {
     name: "Visa Doc",
