@@ -1,6 +1,6 @@
 # Apen Apps Tools (`tools.apenapps.com`)
 
-A centralized, professional hub for utility tools developed by **Apen Apps**, such as Resume Builder and Visa Doc. Built using a strict, shadow-free, modern minimalist design aesthetic with fluid components engineered for instant workflows.
+A centralized, professional hub for utility tools developed by **Apen Apps**, such as Resume Builder and Visa Doc. It shares its look with the other Apen sites, [Apen UI](https://ui.apenapps.com) and [Apen Icons](https://icons.apenapps.com).
 
 ---
 
@@ -8,19 +8,20 @@ A centralized, professional hub for utility tools developed by **Apen Apps**, su
 
 *   **Framework:** Next.js (App Router)
 *   **Styling:** Tailwind CSS v4
-*   **Typography:** Oxanium (Headings), Montserrat (Body)
+*   **Typography:** Quicksand (Headings), Plus Jakarta Sans (Body)
+*   **Icons:** apen-icons
 
 ---
 
 ## 🎨 Design System Specifications
 
-The application strictly implements a flat utility system directly coupled with Google-style structural properties:
+The theme tokens in `app/globals.css` are the Apen UI tokens. Keep them in sync with `packages/ui/src/styles/apen.css` in the Apen UI repository.
 
-*   **Primary Accent:** `#E7B339` (Gold)
-*   **Light Theme Background:** `#FFFFFF`
-*   **Dark Theme Background:** `#171717` (True Deep Dark Neutral)
-*   **Border Radius:** Modern, rounded-container shapes (`rounded-xl` / `rounded-2xl`)
-*   **Shadows:** None (`box-shadow: none !important` forced globally)
+*   **Brand gradient:** `#F15A29` (Orange) to `#00AEEF` (Blue)
+*   **Light theme:** `#F4F5F7` background, `#FFFFFF` cards
+*   **Dark theme:** `#0A0A0A` background, `#171819` cards
+*   **Shapes:** Pill buttons and `rounded-3xl` cards with a soft shadow
+*   **Theme:** Follows the system setting until the visitor uses the toggle
 
 ---
 
@@ -28,17 +29,17 @@ The application strictly implements a flat utility system directly coupled with 
 
 ```text
 ├── app/
-│   ├── layout.tsx       # Core root configuration (Fonts optimization & wrappers)
-│   ├── page.tsx         # Main dynamic tools platform view
-│   └── globals.css      # Consolidated centralized CSS & Tailwind configuration
+│   ├── layout.tsx       # Fonts, metadata, theme script, navbar and footer
+│   ├── page.tsx         # Home page
+│   └── globals.css      # Apen theme tokens and Tailwind configuration
 ├── components/
-│   ├── global/
-│   │   ├── Navbar.tsx   # Dual-theme top navigation layout header
-│   │   └── Footer.tsx   # Simplified automated copyright block
-│   └── home/
-│       ├── Header.tsx   # Marketing introduction engine
-│       ├── Filters.tsx  # Multi-category client action controls
-│       └── ToolCard.tsx # Unified grid listing container interface
+│   ├── global/          # Navbar, Footer, Logo, ThemeToggle
+│   └── home/            # Header, ToolBrowser, Filters, ToolCard
+├── lib/
+│   ├── tools.ts         # The list of tools and categories: add new tools here
+│   ├── site.ts          # Site name, URL and links
+│   ├── theme-script.ts  # Sets light or dark before first paint
+│   └── ui.ts            # Button styles, same as the Apen UI Button
 ```
 
 ## 🛠️ Getting Started
