@@ -16,7 +16,12 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-background/80 px-4 pt-4 pb-2 backdrop-blur-xl md:px-6">
+    <header className="sticky top-0 z-40 w-full px-4 pt-4 pb-2 md:px-6">
+      {/* Blurs content scrolling past. Untinted and faded out, so the hero glow is not cut off at the navbar's edge. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 mask-b-from-60% mask-b-to-100% backdrop-blur-xl"
+      />
       <nav className="relative flex h-14 w-full items-center justify-between gap-4 rounded-full bg-card/85 pr-2 pl-5 shadow-soft backdrop-blur-xl">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={`${site.name} home`}>
           <Logo />
